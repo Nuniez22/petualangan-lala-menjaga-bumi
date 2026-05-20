@@ -1,26 +1,31 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Petualangan Lala Menjaga Bumi</title>
 
 <style>
+
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:'Comic Sans MS', cursive;
 }
 
-body{
-    background:linear-gradient(to bottom,#a8e6cf,#dcedc1);
+html,body{
+    width:100%;
+    height:100%;
     overflow:hidden;
+    font-family:'Comic Sans MS', cursive;
+    background:linear-gradient(to bottom,#a8e6cf,#dcedc1);
 }
+
+/* ================= RESPONSIVE PAGE ================= */
 
 .page{
     width:100%;
-    height:100vh;
+    min-height:100vh;
     display:none;
     flex-direction:column;
     justify-content:center;
@@ -39,36 +44,50 @@ body{
     to{opacity:1;}
 }
 
+/* ================= TEXT ================= */
+
 h1{
     color:#2e7d32;
-    font-size:45px;
-    margin-bottom:20px;
+    font-size:clamp(28px,6vw,52px);
+    margin-bottom:15px;
 }
 
 h2{
     color:#ff7043;
     margin-bottom:15px;
+    font-size:clamp(20px,4vw,34px);
 }
+
+p{
+    font-size:clamp(16px,2.5vw,22px);
+    line-height:1.6;
+}
+
+/* ================= STORY BOX ================= */
 
 .story-box{
     background:white;
-    padding:20px;
-    border-radius:20px;
-    width:90%;
-    max-width:800px;
+    padding:25px;
+    border-radius:25px;
+    width:100%;
+    max-width:850px;
     box-shadow:0 5px 15px rgba(0,0,0,0.2);
     margin-bottom:20px;
 }
 
+/* ================= BUTTON ================= */
+
 button{
-    padding:15px 25px;
+    padding:15px 28px;
     border:none;
-    border-radius:15px;
+    border-radius:18px;
     background:#43a047;
     color:white;
-    font-size:20px;
+    font-size:clamp(16px,2.5vw,22px);
     cursor:pointer;
     transition:0.3s;
+    width:auto;
+    max-width:90%;
 }
 
 button:hover{
@@ -76,38 +95,83 @@ button:hover{
     transform:scale(1.05);
 }
 
+/* ================= INTERACTIVE ================= */
+
 .interactive{
     margin-top:20px;
+    width:100%;
+    max-width:700px;
 }
 
 .option{
     background:#fff3cd;
-    margin:10px;
-    padding:15px;
-    border-radius:15px;
+    margin:12px 0;
+    padding:16px;
+    border-radius:18px;
     cursor:pointer;
     transition:0.3s;
+    font-size:clamp(16px,2.5vw,22px);
+    width:100%;
 }
 
 .option:hover{
     background:#ffe082;
-    transform:scale(1.05);
+    transform:scale(1.03);
 }
 
+/* ================= CHARACTER ================= */
+
 .character{
-    font-size:90px;
-    margin:20px;
+    font-size:clamp(60px,12vw,110px);
+    margin:15px;
 }
+
+/* ================= SUCCESS TEXT ================= */
 
 .success{
     color:green;
-    font-size:24px;
+    font-size:clamp(18px,3vw,28px);
     margin-top:15px;
+    font-weight:bold;
 }
 
 .hidden{
     display:none;
 }
+
+/* ================= MOBILE ================= */
+
+@media (max-width:600px){
+
+    body{
+        overflow:auto;
+    }
+
+    .page{
+        padding:15px;
+    }
+
+    .story-box{
+        padding:18px;
+        border-radius:20px;
+    }
+
+    button{
+        width:100%;
+    }
+
+}
+
+/* ================= TABLET ================= */
+
+@media (min-width:601px) and (max-width:1024px){
+
+    .story-box{
+        width:95%;
+    }
+
+}
+
 </style>
 </head>
 
@@ -115,8 +179,11 @@ button:hover{
 
 <!-- HALAMAN COVER -->
 <div class="page active" id="page0">
+
     <div class="character">🌿🌎🌸</div>
+
     <h1>Petualangan Lala Menjaga Bumi</h1>
+
     <h2>Belajar Menjaga Alam dengan Ceria dan Menyenangkan</h2>
 
     <div class="story-box">
@@ -126,6 +193,7 @@ button:hover{
     </div>
 
     <button onclick="nextPage(1)">▶ Mulai Cerita</button>
+
 </div>
 
 <!-- HALAMAN 1 -->
@@ -134,6 +202,7 @@ button:hover{
     <div class="character">🌸🦋🌳</div>
 
     <div class="story-box">
+
         <h2>HALAMAN 1</h2>
 
         <p>
@@ -148,6 +217,7 @@ button:hover{
         <br>
 
         <p><b>Interaktif:</b> Pilih warna bunga yang kamu lihat!</p>
+
     </div>
 
     <div class="interactive">
@@ -168,6 +238,7 @@ button:hover{
     <div class="character">🗑️🐰🍂</div>
 
     <div class="story-box">
+
         <h2>HALAMAN 2</h2>
 
         <p>
@@ -183,6 +254,7 @@ button:hover{
         <br>
 
         <p><b>Interaktif:</b> Apakah membuang sampah sembarangan itu baik?</p>
+
     </div>
 
     <div class="interactive">
@@ -202,6 +274,7 @@ button:hover{
     <div class="character">🧹♻️🗑️</div>
 
     <div class="story-box">
+
         <h2>HALAMAN 3</h2>
 
         <p>
@@ -216,6 +289,7 @@ button:hover{
         <br>
 
         <p><b>Interaktif:</b> Klik tempat sampah!</p>
+
     </div>
 
     <div class="interactive">
@@ -234,6 +308,7 @@ button:hover{
     <div class="character">🌸💧🌱</div>
 
     <div class="story-box">
+
         <h2>HALAMAN 4</h2>
 
         <p>
@@ -248,6 +323,7 @@ button:hover{
         <br>
 
         <p><b>Interaktif:</b> Klik tombol untuk menyiram tanaman!</p>
+
     </div>
 
     <button onclick="waterPlant()">💧 Siram Tanaman</button>
@@ -264,6 +340,7 @@ button:hover{
     <div class="character">🌈🌳🐦</div>
 
     <div class="story-box">
+
         <h2>HALAMAN 5</h2>
 
         <p>
@@ -280,6 +357,7 @@ button:hover{
         <p><b>Interaktif:</b></p>
 
         <h2>🌿 AKU CINTA LINGKUNGAN! 🌿</h2>
+
     </div>
 
     <button onclick="finishGame()">🎉 Selesai</button>
@@ -294,6 +372,7 @@ button:hover{
     <h1>Hebat!</h1>
 
     <div class="story-box">
+
         <p>
             Kamu sudah membantu Lala menjaga lingkungan.
         </p>
@@ -307,6 +386,7 @@ button:hover{
         <br>
 
         <h2>TERIMA KASIH 🌿</h2>
+
     </div>
 
     <button onclick="location.reload()">🔄 Main Lagi</button>
@@ -316,11 +396,13 @@ button:hover{
 <script>
 
 function nextPage(page){
+
     document.querySelectorAll('.page').forEach(p=>{
         p.classList.remove('active');
     });
 
     document.getElementById('page'+page).classList.add('active');
+
 }
 
 function correct(page){
@@ -330,10 +412,13 @@ function correct(page){
     setTimeout(()=>{
         nextPage(page+1);
     },2000);
+
 }
 
 function wrong(){
+
     alert("Yuk coba lagi 😊");
+
 }
 
 function waterPlant(){
@@ -343,10 +428,13 @@ function waterPlant(){
     setTimeout(()=>{
         nextPage(5);
     },2000);
+
 }
 
 function finishGame(){
+
     nextPage(6);
+
 }
 
 </script>
